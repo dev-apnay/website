@@ -98,6 +98,8 @@ const EN = {
   relSON: 'Son', relDAUGHTER: 'Daughter', relBROTHER: 'Brother', relSISTER: 'Sister', relNEPHEW: 'Nephew', relNIECE: 'Niece',
   relGRANDSON: 'Grandson', relGRANDDAUGHTER: 'Granddaughter', relCOUSIN: 'Cousin', relFRIEND: 'Friend', relOTHER: 'Someone else',
 };
+// owner, 2 Dec: the place in line and the total shown on the site start at 50 (the server and admin keep the real numbers)
+const LIST_START = 50;
 const RELATIONS = ['DAUGHTER', 'SON', 'SISTER', 'BROTHER', 'NIECE', 'NEPHEW', 'GRANDDAUGHTER', 'GRANDSON', 'COUSIN', 'FRIEND', 'OTHER'];
 const AGE_RANGES = [['21-24', '21–24'], ['25-29', '25–29'], ['30-34', '30–34'], ['35-39', '35–39'], ['40-44', '40–44'], ['45-49', '45–49'], ['50+', '50+']];
 
@@ -498,8 +500,8 @@ function renderDone() {
   $('.place').hidden = !status;
   $('.share').hidden = !status;
   if (status) {
-    $('.place-n').textContent = number.format(status.place);
-    fill($('.place-of'), t('placeOf'), { total: number.format(status.total) });
+    $('.place-n').textContent = number.format(status.place + LIST_START);
+    fill($('.place-of'), t('placeOf'), { total: number.format(status.total + LIST_START) });
     fill($('.move-up-text'), t('moveUpText'), { n: el('b', number.format(5)) });
     const link = `${SITE}?ref=${status.code}`;
     $('.share-url').textContent = link;
@@ -549,7 +551,7 @@ function cardWords(status) {
   // only for someone they care about: "Shahida saved a place for her daughter." / "…for someone she loves."
   const savedFor = rel ? ` for ${pron} ${rel}.` : ` for someone ${subj}.`;
   const savedLead = `${name} saved a place`;
-  return { name, obj, place, city: status.city, savedLead, savedFor, number: status.place };
+  return { name, obj, place, city: status.city, savedLead, savedFor, number: status.place + LIST_START };
 }
 
 function logo(ctx, x, y, size, color) {
