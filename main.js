@@ -252,6 +252,15 @@ function buildRelations() {
   select.value = chosen;
 }
 
+// owner, 2 Dec: a relationship that says the gender ticks it (Daughter → Female); Cousin, Friend and Someone else don't
+const RELATION_GENDER = { DAUGHTER: 'FEMALE', SISTER: 'FEMALE', NIECE: 'FEMALE', GRANDDAUGHTER: 'FEMALE', SON: 'MALE', BROTHER: 'MALE', NEPHEW: 'MALE', GRANDSON: 'MALE' };
+$('#aboutRelation').addEventListener('change', (e) => {
+  const g = RELATION_GENDER[e.target.value];
+  if (!g) return;
+  const pick = $(`#aboutForm input[name="aboutGender"][value="${g}"]`);
+  if (pick) { pick.checked = true; pick.dispatchEvent(new Event('change', { bubbles: true })); }
+});
+
 form.phoneCode.addEventListener('change', showCode);
 form.country.addEventListener('change', () => {
   buildStates();
